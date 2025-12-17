@@ -1,0 +1,22 @@
+{
+  "name": "hedgex-aave",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "bun run index.ts",
+    "supply": "bun run scripts/supply.ts",
+    "borrow": "bun run scripts/borrow.ts",
+    "repay": "bun run scripts/repay.ts",
+    "withdraw": "bun run scripts/withdraw.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@aave/client": "0.9.0",
+    "viem": "^2.42.1"
+  }
+}
