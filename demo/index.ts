@@ -1,6 +1,6 @@
 import { supply } from '@aave/client/actions';
 import { evmAddress, chainId, bigDecimal } from '@aave/client';
-import { client } from './client';
+import { client } from './demo/client';
 import { arbitrum } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
 import { createWalletClient, http, type Hex } from 'viem';
