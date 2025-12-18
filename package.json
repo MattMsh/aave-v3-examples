@@ -7,7 +7,8 @@
     "supply": "bun run scripts/supply.ts",
     "borrow": "bun run scripts/borrow.ts",
     "repay": "bun run scripts/repay.ts",
-    "withdraw": "bun run scripts/withdraw.ts"
+    "withdraw": "bun run scripts/withdraw.ts",
+    "watch-supply": "bun run scripts/watch-supply.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"

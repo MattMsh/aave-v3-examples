@@ -1,6 +1,19 @@
-import { createWalletClient, http, publicActions, type Hex, type Chain } from 'viem';
+import {
+  createWalletClient,
+  http,
+  publicActions,
+  type Hex,
+  type Chain,
+} from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { arbitrum, mainnet, optimism, polygon, base, avalanche } from 'viem/chains';
+import {
+  arbitrum,
+  mainnet,
+  optimism,
+  polygon,
+  base,
+  avalanche,
+} from 'viem/chains';
 import * as readline from 'readline';
 
 export const chains: Record<string, Chain> = {
@@ -26,7 +39,11 @@ export const defaultChain = arbitrum;
 export function createWallet(chain: Chain) {
   return createWalletClient({
     account: privateKeyToAccount(process.env.PRIVATE_KEY! as Hex),
-    transport: http(),
+    transport: http(
+      chain.id === arbitrum.id
+        ? 'https://arb-mainnet.g.alchemy.com/v2/A_qgepWtN3U7MXQsn62Ez'
+        : undefined
+    ),
     chain,
   }).extend(publicActions);
 }
@@ -38,7 +55,10 @@ export function createReadline() {
   });
 }
 
-export function question(rl: readline.Interface, prompt: string): Promise<string> {
+export function question(
+  rl: readline.Interface,
+  prompt: string
+): Promise<string> {
   return new Promise((resolve) => {
     rl.question(prompt, (answer) => resolve(answer.trim()));
   });
